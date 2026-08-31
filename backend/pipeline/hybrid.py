@@ -2,9 +2,14 @@ from typing import List, Dict, Any, Union
 from PIL import Image
 import io
 
-from ..crypto.hill import hill_encrypt, hill_decrypt, validate_hill_key
-from ..crypto.sdes import sdes_encrypt_text, sdes_decrypt_bytes, parse_sdes_key
-from ..stego.lsb import embed_lsb, extract_lsb, generate_bitplane_image, image_to_base64, calculate_capacity
+try:
+    from ..crypto.hill import hill_encrypt, hill_decrypt, validate_hill_key
+    from ..crypto.sdes import sdes_encrypt_text, sdes_decrypt_bytes, parse_sdes_key
+    from ..stego.lsb import embed_lsb, extract_lsb, generate_bitplane_image, image_to_base64, calculate_capacity
+except (ImportError, ValueError):
+    from crypto.hill import hill_encrypt, hill_decrypt, validate_hill_key
+    from crypto.sdes import sdes_encrypt_text, sdes_decrypt_bytes, parse_sdes_key
+    from stego.lsb import embed_lsb, extract_lsb, generate_bitplane_image, image_to_base64, calculate_capacity
 
 def execute_hybrid_encrypt(
     plaintext: str,

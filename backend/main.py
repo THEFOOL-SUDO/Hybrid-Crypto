@@ -7,35 +7,66 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 from PIL import Image
 
-from .crypto.hill import (
-    validate_hill_key,
-    hill_encrypt,
-    hill_decrypt,
-    keyphrase_to_matrix
-)
-from .crypto.sdes import (
-    parse_sdes_key,
-    sdes_encrypt_text,
-    sdes_decrypt_bytes,
-    generate_subkeys,
-    sdes_encrypt_byte,
-    sdes_decrypt_byte
-)
-from .crypto.attacks import (
-    sdes_bruteforce_crack,
-    hill_known_plaintext_attack
-)
-from .stego.lsb import (
-    calculate_capacity,
-    embed_lsb,
-    extract_lsb,
-    generate_bitplane_image,
-    image_to_base64
-)
-from .pipeline.hybrid import (
-    execute_hybrid_encrypt,
-    execute_hybrid_decrypt
-)
+try:
+    from .crypto.hill import (
+        validate_hill_key,
+        hill_encrypt,
+        hill_decrypt,
+        keyphrase_to_matrix
+    )
+    from .crypto.sdes import (
+        parse_sdes_key,
+        sdes_encrypt_text,
+        sdes_decrypt_bytes,
+        generate_subkeys,
+        sdes_encrypt_byte,
+        sdes_decrypt_byte
+    )
+    from .crypto.attacks import (
+        sdes_bruteforce_crack,
+        hill_known_plaintext_attack
+    )
+    from .stego.lsb import (
+        calculate_capacity,
+        embed_lsb,
+        extract_lsb,
+        generate_bitplane_image,
+        image_to_base64
+    )
+    from .pipeline.hybrid import (
+        execute_hybrid_encrypt,
+        execute_hybrid_decrypt
+    )
+except (ImportError, ValueError):
+    from crypto.hill import (
+        validate_hill_key,
+        hill_encrypt,
+        hill_decrypt,
+        keyphrase_to_matrix
+    )
+    from crypto.sdes import (
+        parse_sdes_key,
+        sdes_encrypt_text,
+        sdes_decrypt_bytes,
+        generate_subkeys,
+        sdes_encrypt_byte,
+        sdes_decrypt_byte
+    )
+    from crypto.attacks import (
+        sdes_bruteforce_crack,
+        hill_known_plaintext_attack
+    )
+    from stego.lsb import (
+        calculate_capacity,
+        embed_lsb,
+        extract_lsb,
+        generate_bitplane_image,
+        image_to_base64
+    )
+    from pipeline.hybrid import (
+        execute_hybrid_encrypt,
+        execute_hybrid_decrypt
+    )
 
 app = FastAPI(
     title="Hybrid Cryptography & Steganography Lab API",
