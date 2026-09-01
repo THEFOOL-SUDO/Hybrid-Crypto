@@ -267,3 +267,27 @@ def sdes_decrypt_bytes(cipher_bytes: List[int], key_input: Union[str, int]) -> D
         "plaintext": recovered_text,
         "byte_traces": byte_traces
     }
+
+def sanitize_hex_string(hex_input: str) -> List[int]:
+    """Sanitizes flexible hex string formats (e.g., '0x1A 0x2B', 'A3:F8:12', '1a 2b', 'ABC') into byte integers."""
+    import re
+    if not hex_input or not hex_input.strip():
+        return []
+        
+    # Remove prefixes, separators, colons, spaces
+    clean = re.sub(r'0x|0X|[\s,:\-_]', '', hex_input.strip())
+    
+    if not clean:
+        return []
+        
+    # Validate characters
+    if not all(c in '0123456789ABCDEFabcdef' for c in clean):
+        invalid_chars = [c for c in clean if c not in '0123456789ABCDEFabcdef']
+        raise ValueError(f"Invalid hexadecimal characters encountered: {', '.join(repr(c) for c in invalid_chars[:5])}")
+        
+    # If odd length, pad with leading '0'
+    if len(clean) % 2 != 0:
+        clean = '0' + clean
+        
+    return [int(clean[i:i+2], 16) for i in range(0, len(clean), 2)]
+

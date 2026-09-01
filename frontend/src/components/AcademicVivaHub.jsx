@@ -84,13 +84,13 @@ export default function AcademicVivaHub() {
         initial={{ opacity: 0, y: -20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.4, type: 'spring', stiffness: 220, damping: 20 }}
-        className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/40 border border-amber-900/40 p-6 md:p-8 space-y-2 shadow-2xl"
+        className="rounded-3xl bg-gradient-to-r from-[#060c1d] via-[#09142e] to-[#141208] border border-amber-500/30 p-6 md:p-8 space-y-2 shadow-2xl shadow-amber-500/5"
       >
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-950/80 border border-amber-800 text-amber-300 text-xs font-semibold">
-          <BookOpen className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-950/70 border border-amber-500/40 text-amber-300 text-xs font-semibold">
+          <BookOpen className="w-3.5 h-3.5 text-amber-400" />
           <span>Evaluation & Defense Preparation</span>
         </div>
-        <h1 className="text-2xl md:text-3xl font-extrabold text-white">
+        <h1 className="text-2xl md:text-3xl font-extrabold text-white font-['Cinzel',sans-serif]">
           Academic Viva Defense & Cryptanalysis Hub
         </h1>
         <p className="text-sm text-slate-400 max-w-3xl leading-relaxed">
@@ -106,7 +106,7 @@ export default function AcademicVivaHub() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08 }}
-          className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4"
+          className="glass-panel p-5 rounded-2xl border border-amber-500/20 space-y-4"
         >
           <div className="flex items-center space-x-2">
             <div className="p-1.5 rounded-lg bg-rose-950/80 border border-rose-800 text-rose-400">
@@ -127,7 +127,7 @@ export default function AcademicVivaHub() {
                 max="255"
                 value={plainByte}
                 onChange={(e) => setPlainByte(parseInt(e.target.value) || 0)}
-                className="w-full p-2 bg-slate-950 rounded-lg border border-slate-700 text-cyan-300"
+                className="w-full p-2 bg-[#050b18] rounded-lg border border-amber-500/30 text-amber-300"
               />
               <span className="text-[10px] text-slate-500">Char: '{String.fromCharCode(plainByte)}' (0b{plainByte.toString(2).padStart(8, '0')})</span>
             </div>
@@ -140,7 +140,7 @@ export default function AcademicVivaHub() {
                 max="255"
                 value={cipherByte}
                 onChange={(e) => setCipherByte(parseInt(e.target.value) || 0)}
-                className="w-full p-2 bg-slate-950 rounded-lg border border-slate-700 text-purple-300"
+                className="w-full p-2 bg-[#050b18] rounded-lg border border-amber-500/30 text-yellow-300"
               />
               <span className="text-[10px] text-slate-500">Hex: 0x{cipherByte.toString(16).toUpperCase()}</span>
             </div>
@@ -151,37 +151,29 @@ export default function AcademicVivaHub() {
             whileTap={{ scale: 0.98 }}
             onClick={handleRunSDESCrack}
             disabled={sdesLoading}
-            className="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-rose-600/20 transition flex items-center justify-center space-x-2 cursor-pointer"
+            className="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
           >
             <Zap className="w-4 h-4 fill-current" />
-            <span>{sdesLoading ? 'Cracking...' : 'Launch 1,024 Key Exhaustion'}</span>
+            <span>{sdesLoading ? 'Cracking 1,024 Keys...' : 'Execute Brute Force Attack'}</span>
           </motion.button>
 
           {sdesAttackRes && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-slate-950/90 p-3.5 rounded-xl border border-rose-900/50 space-y-2 font-mono text-xs text-slate-300"
-            >
-              <div className="flex justify-between border-b border-slate-800 pb-1">
-                <span>Search Space: <strong className="text-cyan-300">1,024 Keys</strong></span>
-                <span>Time: <strong className="text-emerald-400">{sdesAttackRes.elapsed_ms} ms</strong></span>
+            <div className="p-3.5 rounded-xl bg-[#050b18]/90 border border-rose-900/50 space-y-2 text-xs font-mono">
+              <div className="flex justify-between border-b border-slate-800 pb-1.5 text-slate-300">
+                <span>Total Keys Tested: <strong className="text-rose-400">{sdesAttackRes.total_keys_tested}</strong></span>
+                <span>Matches Found: <strong className="text-amber-400">{sdesAttackRes.matches_found}</strong></span>
               </div>
-              <div>
-                Found <strong className="text-rose-400">{sdesAttackRes.matching_keys_count}</strong> Candidate Key(s):
-                <div className="flex flex-wrap gap-1.5 mt-1.5">
-                  {sdesAttackRes.matching_keys.slice(0, 6).map((k, i) => (
-                    <span key={i} className="px-2 py-0.5 bg-slate-900 text-purple-300 rounded border border-purple-800/60 text-[11px]">
-                      {k.key_bin} ({k.key_hex})
+              <div className="space-y-1">
+                <span className="text-[11px] text-slate-400 block">Candidate Matching 10-Bit Keys:</span>
+                <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                  {sdesAttackRes.candidate_keys.map((k, idx) => (
+                    <span key={idx} className="bg-[#081024] px-2 py-0.5 rounded text-amber-300 border border-amber-500/30 text-[11px]">
+                      {k.key_binary} (dec: {k.key_decimal})
                     </span>
                   ))}
-                  {sdesAttackRes.matching_keys.length > 6 && <span className="text-slate-500">+ more</span>}
                 </div>
               </div>
-              <p className="text-[10px] text-slate-400 font-sans leading-relaxed pt-1 border-t border-slate-800/80">
-                {sdesAttackRes.analysis}
-              </p>
-            </motion.div>
+            </div>
           )}
         </motion.div>
 
@@ -190,29 +182,30 @@ export default function AcademicVivaHub() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.12 }}
-          className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4"
+          className="glass-panel p-5 rounded-2xl border border-amber-500/20 space-y-4"
         >
           <div className="flex items-center space-x-2">
-            <div className="p-1.5 rounded-lg bg-cyan-950/80 border border-cyan-800 text-cyan-400">
+            <div className="p-1.5 rounded-lg bg-amber-950/80 border border-amber-500/40 text-amber-400">
               <Key className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-semibold text-sm text-slate-200">Hill Cipher Known-Plaintext Solver</h3>
-              <p className="text-xs text-slate-400">Recovers K = P⁻¹ · C (mod 26) in O(n³) time</p>
+              <h3 className="font-semibold text-sm text-slate-200">Hill Cipher Known-Plaintext Attack (KPA)</h3>
+              <p className="text-xs text-slate-400">Solves linear matrix system: K = P⁻¹ · C (mod 26)</p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-xs font-mono">
             <div>
-              <label className="text-slate-400 block mb-1">Known Plaintext (4 chars):</label>
+              <label className="text-slate-400 block mb-1">Known Plaintext (4 chars for 2x2):</label>
               <input
                 type="text"
                 maxLength={4}
                 value={hillP}
                 onChange={(e) => setHillP(e.target.value.toUpperCase())}
-                className="w-full p-2 bg-slate-950 rounded-lg border border-slate-700 text-cyan-300"
+                className="w-full p-2 bg-[#050b18] rounded-lg border border-amber-500/30 text-amber-300 font-bold"
               />
             </div>
+
             <div>
               <label className="text-slate-400 block mb-1">Known Ciphertext (4 chars):</label>
               <input
@@ -220,7 +213,7 @@ export default function AcademicVivaHub() {
                 maxLength={4}
                 value={hillC}
                 onChange={(e) => setHillC(e.target.value.toUpperCase())}
-                className="w-full p-2 bg-slate-950 rounded-lg border border-slate-700 text-purple-300"
+                className="w-full p-2 bg-[#050b18] rounded-lg border border-amber-500/30 text-yellow-300 font-bold"
               />
             </div>
           </div>
@@ -230,146 +223,84 @@ export default function AcademicVivaHub() {
             whileTap={{ scale: 0.98 }}
             onClick={handleRunHillAttack}
             disabled={hillLoading}
-            className="w-full py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-cyan-600/20 transition flex items-center justify-center space-x-2 cursor-pointer"
+            className="w-full py-2.5 gold-btn text-xs rounded-xl shadow-lg transition flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
           >
             <Zap className="w-4 h-4 fill-current" />
-            <span>{hillLoading ? 'Solving Equations...' : 'Solve Linear Matrix Equations'}</span>
+            <span>{hillLoading ? 'Inverting Linear System...' : 'Recover Secret Matrix K'}</span>
           </motion.button>
 
           {hillAttackRes && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="bg-slate-950/90 p-3.5 rounded-xl border border-cyan-900/50 space-y-2 font-mono text-xs text-slate-300"
-            >
+            <div className="p-3.5 rounded-xl bg-[#050b18]/90 border border-amber-500/30 space-y-2 text-xs font-mono">
               {hillAttackRes.success ? (
-                <>
-                  <div className="text-emerald-400 font-bold">Successfully Recovered Key Matrix K:</div>
-                  <div className="bg-black/80 p-2 rounded border border-slate-800 text-cyan-300">
-                    {hillAttackRes.recovered_key_matrix.map((r, i) => (
-                      <div key={i}>[{r.join(', ')}]</div>
-                    ))}
+                <div className="space-y-2">
+                  <span className="text-amber-400 font-bold block">✓ Matrix K Recovered Successfully!</span>
+                  <div className="bg-[#081024] p-2 rounded border border-amber-500/20 text-amber-300">
+                    <div>P Matrix: {JSON.stringify(hillAttackRes.plain_matrix)}</div>
+                    <div>C Matrix: {JSON.stringify(hillAttackRes.cipher_matrix)}</div>
+                    <div className="mt-1 font-bold text-amber-200">
+                      Recovered K: {JSON.stringify(hillAttackRes.recovered_key_matrix)}
+                    </div>
                   </div>
-                  <p className="text-[10px] text-slate-400 font-sans leading-relaxed">
-                    {hillAttackRes.analysis}
-                  </p>
-                </>
+                </div>
               ) : (
-                <div className="text-rose-400 text-xs">{hillAttackRes.error}</div>
+                <div className="text-rose-400">
+                  Attack Failed: {hillAttackRes.error}
+                </div>
               )}
-            </motion.div>
+            </div>
           )}
         </motion.div>
 
       </div>
 
-      {/* Comparative Security Matrix Table */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4"
-      >
-        <h3 className="text-base font-bold text-slate-200 flex items-center space-x-2">
-          <Info className="w-4 h-4 text-cyan-400" />
-          <span>Cryptographic Security & Properties Comparison Matrix</span>
-        </h3>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left text-slate-300 border-collapse">
-            <thead className="bg-slate-900 text-slate-400 uppercase font-mono text-[11px]">
-              <tr>
-                <th className="p-3 border border-slate-800">Technique / Layer</th>
-                <th className="p-3 border border-slate-800">Security Goal</th>
-                <th className="p-3 border border-slate-800">Key Space / Complexity</th>
-                <th className="p-3 border border-slate-800">Primary Vulnerability</th>
-                <th className="p-3 border border-slate-800">Modern Assessment</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800 font-mono text-[11px]">
-              <tr className="hover:bg-slate-900/40">
-                <td className="p-3 border border-slate-800 font-bold text-cyan-400">Hill Cipher</td>
-                <td className="p-3 border border-slate-800">Polygraphic Substitution</td>
-                <td className="p-3 border border-slate-800">~26⁴ ≈ 456,976 (2×2)</td>
-                <td className="p-3 border border-slate-800 text-rose-400">Known-Plaintext Attack (Linear matrix solver)</td>
-                <td className="p-3 border border-slate-800 text-amber-400">Insecure (Educational only)</td>
-              </tr>
-              <tr className="hover:bg-slate-900/40">
-                <td className="p-3 border border-slate-800 font-bold text-purple-400">Simplified DES (S-DES)</td>
-                <td className="p-3 border border-slate-800">Confusion & Diffusion (Feistel)</td>
-                <td className="p-3 border border-slate-800">2¹⁰ = 1,024 keys</td>
-                <td className="p-3 border border-slate-800 text-rose-400">Exhaustive Brute Force in &lt;1 ms</td>
-                <td className="p-3 border border-slate-800 text-amber-400">Insecure (Pedagogical toy)</td>
-              </tr>
-              <tr className="hover:bg-slate-900/40">
-                <td className="p-3 border border-slate-800 font-bold text-emerald-400">LSB Steganography</td>
-                <td className="p-3 border border-slate-800">Concealment (Channel Obscurity)</td>
-                <td className="p-3 border border-slate-800">N/A (Spatial embedding)</td>
-                <td className="p-3 border border-slate-800 text-rose-400">Lossy compression (JPEG) & Chi-Square analysis</td>
-                <td className="p-3 border border-slate-800 text-amber-400">Complementary (Not encryption)</td>
-              </tr>
-              <tr className="hover:bg-slate-900/40 bg-slate-900/20">
-                <td className="p-3 border border-slate-800 font-bold text-slate-100">AES-256 (Industry Standard)</td>
-                <td className="p-3 border border-slate-800">High Confidentiality & Integrity</td>
-                <td className="p-3 border border-slate-800 text-emerald-400">2²⁵⁶ ≈ 1.15 × 10⁷⁷ keys</td>
-                <td className="p-3 border border-slate-800 text-slate-400">Implementation side-channels only</td>
-                <td className="p-3 border border-slate-800 text-emerald-400 font-bold">Secure (Post-Quantum ready)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </motion.div>
-
-      {/* Top 8 Viva Questions & Answers Accordion with Animation */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4"
-      >
-        <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-200 flex items-center space-x-2">
-            <BookOpen className="w-4 h-4 text-amber-400" />
-            <span>Top Viva & Evaluation Questions with Model Answers</span>
-          </h3>
-          <span className="text-xs text-slate-500 font-mono">8 Curated Questions</span>
+      {/* Viva Question & Answer Interactive Accordion */}
+      <div className="space-y-4">
+        <div className="flex items-center space-x-2">
+          <Info className="w-4 h-4 text-amber-400" />
+          <h2 className="text-base font-bold text-white font-['Cinzel',sans-serif]">
+            Top Academic Viva & Defense Questions (with Model Answers)
+          </h2>
         </div>
 
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {VIVA_QUESTIONS.map((item, idx) => {
-            const isOpen = activeVivaIdx === idx;
+            const isSelected = activeVivaIdx === idx;
             return (
-              <div key={idx} className="rounded-xl border border-slate-800 bg-slate-950/60 overflow-hidden">
-                <button
-                  onClick={() => setActiveVivaIdx(isOpen ? -1 : idx)}
-                  className="w-full p-4 flex items-center justify-between text-left hover:bg-slate-900/60 transition"
-                >
-                  <span className="font-semibold text-sm text-slate-200 pr-4">{item.q}</span>
-                  {isOpen ? <ChevronUp className="w-4 h-4 text-amber-400 flex-shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-500 flex-shrink-0" />}
-                </button>
+              <motion.div
+                key={idx}
+                className={`glass-panel p-5 rounded-2xl border transition-all cursor-pointer ${
+                  isSelected
+                    ? 'border-amber-500/80 bg-[#081024] shadow-lg shadow-amber-500/10'
+                    : 'border-amber-500/20 hover:border-amber-500/40 bg-[#050b18]/70'
+                }`}
+                onClick={() => setActiveVivaIdx(isSelected ? null : idx)}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="font-semibold text-xs text-slate-200 leading-relaxed">
+                    {item.q}
+                  </h4>
+                  <div className="p-1 rounded bg-[#0a142c] text-amber-400 flex-shrink-0">
+                    {isSelected ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  </div>
+                </div>
+
                 <AnimatePresence>
-                  {isOpen && (
+                  {isSelected && (
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="p-4 pt-0 text-xs text-slate-300 leading-relaxed border-t border-slate-900 bg-slate-900/30"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="pt-3 mt-3 border-t border-amber-500/15 text-xs text-slate-300 leading-relaxed font-sans"
                     >
-                      <p className="p-3 rounded-lg bg-black/40 border border-slate-800/80 font-mono text-[11px] text-amber-200/90">
-                        {item.a}
-                      </p>
+                      {item.a}
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </motion.div>
             );
           })}
         </div>
-      </motion.div>
-
+      </div>
     </div>
   );
 }

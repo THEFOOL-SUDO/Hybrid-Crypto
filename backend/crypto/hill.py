@@ -253,3 +253,36 @@ def hill_decrypt(ciphertext: str, matrix: List[List[int]]) -> Dict[str, Any]:
         "plaintext": recovered_plaintext,
         "traces": traces
     }
+
+def generate_coprime_matrix(dimension: int = 2) -> Dict[str, Any]:
+    """Generates a guaranteed invertible matrix modulo 26 with determinant coprime to 26."""
+    import random
+    if dimension not in (2, 3):
+        dimension = 2
+        
+    for _ in range(1000):
+        mat = [[random.randint(0, 25) for _ in range(dimension)] for _ in range(dimension)]
+        val = validate_hill_key(mat, 26)
+        if val["is_valid"]:
+            return {
+                "dimension": dimension,
+                "matrix": val["normalized_matrix"],
+                "det_mod": val["det_mod"],
+                "det_inv": val["det_inv"],
+                "inv_matrix": val["inv_matrix"]
+            }
+            
+    # Fallback to standard verified matrices
+    if dimension == 3:
+        fallback = [[6, 24, 1], [13, 16, 10], [20, 17, 15]]
+    else:
+        fallback = [[9, 4], [5, 7]]
+    val = validate_hill_key(fallback, 26)
+    return {
+        "dimension": dimension,
+        "matrix": fallback,
+        "det_mod": val["det_mod"],
+        "det_inv": val["det_inv"],
+        "inv_matrix": val["inv_matrix"]
+    }
+

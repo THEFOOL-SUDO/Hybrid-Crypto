@@ -16,17 +16,17 @@ export default function BitstreamViewer({ title, data, type = "bits", maxDisplay
   const displayedText = isTruncated ? strData.slice(0, maxDisplay) + '...' : strData;
 
   return (
-    <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-800/90 font-mono text-xs space-y-1.5">
+    <div className="bg-[#050b18]/90 rounded-xl p-3.5 border border-amber-500/20 font-mono text-xs space-y-1.5 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
           <span className="font-semibold text-slate-300">{title}</span>
-          {subtitle && <span className="text-slate-500 text-[10px] ml-2 font-sans">({subtitle})</span>}
+          {subtitle && <span className="text-amber-300/60 text-[10px] ml-2 font-sans">({subtitle})</span>}
         </div>
         <div className="flex items-center space-x-2">
           {strData.length > maxDisplay && (
             <button
               onClick={() => setShowFull(!showFull)}
-              className="text-slate-400 hover:text-cyan-400 text-[11px] flex items-center space-x-1"
+              className="text-slate-400 hover:text-amber-300 text-[11px] flex items-center space-x-1 cursor-pointer"
             >
               {showFull ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
               <span>{showFull ? 'Compact' : 'Show All'}</span>
@@ -34,25 +34,25 @@ export default function BitstreamViewer({ title, data, type = "bits", maxDisplay
           )}
           <button
             onClick={handleCopy}
-            className="p-1 text-slate-400 hover:text-cyan-300 hover:bg-slate-800 rounded transition"
+            className="p-1 text-slate-400 hover:text-amber-300 hover:bg-[#0a142c] rounded transition cursor-pointer"
             title="Copy to clipboard"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-amber-400" /> : <Copy className="w-3.5 h-3.5" />}
           </button>
         </div>
       </div>
 
-      <div className="bg-black/60 p-2.5 rounded-lg border border-slate-900 overflow-x-auto text-[11px] leading-relaxed break-all">
+      <div className="bg-black/80 p-2.5 rounded-lg border border-amber-500/15 overflow-x-auto text-[11px] leading-relaxed break-all">
         {type === "bits" ? (
-          <span className="text-cyan-300 tracking-wider font-mono">
+          <span className="text-amber-300 tracking-wider font-mono">
             {formatBitstream(displayedText)}
           </span>
         ) : type === "hex" ? (
-          <span className="text-emerald-300 font-bold tracking-widest font-mono">
+          <span className="text-yellow-400 font-bold tracking-widest font-mono">
             {displayedText}
           </span>
         ) : (
-          <span className="text-purple-300 font-mono">
+          <span className="text-amber-200 font-mono">
             {displayedText}
           </span>
         )}

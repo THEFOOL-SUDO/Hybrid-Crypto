@@ -1,6 +1,6 @@
 import io
 import json
-from typing import List, Optional, Union
+from typing import List, Optional, Union, Dict, Any
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -12,7 +12,8 @@ try:
         validate_hill_key,
         hill_encrypt,
         hill_decrypt,
-        keyphrase_to_matrix
+        keyphrase_to_matrix,
+        generate_coprime_matrix
     )
     from .crypto.sdes import (
         parse_sdes_key,
@@ -20,18 +21,26 @@ try:
         sdes_decrypt_bytes,
         generate_subkeys,
         sdes_encrypt_byte,
-        sdes_decrypt_byte
+        sdes_decrypt_byte,
+        sanitize_hex_string
     )
     from .crypto.attacks import (
         sdes_bruteforce_crack,
         hill_known_plaintext_attack
+    )
+    from .crypto.analysis import (
+        calculate_shannon_entropy,
+        analyze_frequency_distribution,
+        calculate_sdes_avalanche,
+        calculate_hill_diffusion
     )
     from .stego.lsb import (
         calculate_capacity,
         embed_lsb,
         extract_lsb,
         generate_bitplane_image,
-        image_to_base64
+        image_to_base64,
+        calculate_image_metrics
     )
     from .pipeline.hybrid import (
         execute_hybrid_encrypt,
@@ -42,7 +51,8 @@ except (ImportError, ValueError):
         validate_hill_key,
         hill_encrypt,
         hill_decrypt,
-        keyphrase_to_matrix
+        keyphrase_to_matrix,
+        generate_coprime_matrix
     )
     from crypto.sdes import (
         parse_sdes_key,
@@ -50,18 +60,26 @@ except (ImportError, ValueError):
         sdes_decrypt_bytes,
         generate_subkeys,
         sdes_encrypt_byte,
-        sdes_decrypt_byte
+        sdes_decrypt_byte,
+        sanitize_hex_string
     )
     from crypto.attacks import (
         sdes_bruteforce_crack,
         hill_known_plaintext_attack
+    )
+    from crypto.analysis import (
+        calculate_shannon_entropy,
+        analyze_frequency_distribution,
+        calculate_sdes_avalanche,
+        calculate_hill_diffusion
     )
     from stego.lsb import (
         calculate_capacity,
         embed_lsb,
         extract_lsb,
         generate_bitplane_image,
-        image_to_base64
+        image_to_base64,
+        calculate_image_metrics
     )
     from pipeline.hybrid import (
         execute_hybrid_encrypt,
@@ -70,8 +88,8 @@ except (ImportError, ValueError):
 
 app = FastAPI(
     title="Hybrid Cryptography & Steganography Lab API",
-    description="Backend for Hill Cipher + S-DES + LSB Steganography Hybrid Pipeline and Interactive Academic Tools",
-    version="1.0.0"
+    description="Backend for Hill Cipher + S-DES + LSB Steganography Hybrid Pipeline, Diagnostic Decryption, and Academic Analysis Suite",
+    version="2.0.0"
 )
 
 # Enable CORS for React frontend
@@ -83,7 +101,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Pydantic Schemas
+# --- Pydantic Schemas ---
 class HillValidateRequest(BaseModel):
     matrix: List[List[int]]
 
@@ -97,6 +115,9 @@ class HillDecryptRequest(BaseModel):
 
 class HillKeyphraseRequest(BaseModel):
     phrase: str
+    dimension: int = 2
+
+class HillCoprimeRequest(BaseModel):
     dimension: int = 2
 
 class SDESEncryptRequest(BaseModel):
@@ -117,9 +138,31 @@ class HillAttackRequest(BaseModel):
     known_ciphertext: str
     dimension: int = 2
 
+class EntropyAnalysisRequest(BaseModel):
+    text: str
+
+class FrequencyAnalysisRequest(BaseModel):
+    text: str
+
+class SDESAvalancheRequest(BaseModel):
+    key: str = "1010000010"
+    plaintext_byte: int = 65
+    flip_bit_index: int = 0
+    flip_target: str = "key"
+
+class HillDiffusionRequest(BaseModel):
+    plaintext: str = "ATTACK AT DAWN"
+    matrix: List[List[int]] = [[9, 4], [5, 7]]
+    char_index: int = 0
+
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "system": "Hybrid Cryptography Lab API"}
+    return {
+        "status": "ok",
+        "system": "Hybrid Cryptography & Steganography Lab API",
+        "version": "2.0.0",
+        "modules": ["Hill Cipher", "S-DES (10-bit)", "LSB Stego (PNG)", "Cryptanalysis", "Quality Metrics"]
+    }
 
 # --- HILL CIPHER ENDPOINTS ---
 
@@ -132,6 +175,13 @@ def api_hill_keyphrase(req: HillKeyphraseRequest):
     matrix = keyphrase_to_matrix(req.phrase, req.dimension)
     validation = validate_hill_key(matrix)
     return {"matrix": matrix, "validation": validation}
+
+@app.post("/api/crypto/hill/generate-coprime")
+def api_hill_generate_coprime(req: HillCoprimeRequest):
+    try:
+        return generate_coprime_matrix(req.dimension)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @app.post("/api/crypto/hill/encrypt")
 def api_hill_encrypt(req: HillEncryptRequest):
@@ -162,8 +212,7 @@ def api_sdes_decrypt(req: SDESDecryptRequest):
         if req.ciphertext_bytes is not None:
             bytes_to_dec = req.ciphertext_bytes
         elif req.ciphertext_hex is not None:
-            clean_hex = req.ciphertext_hex.strip()
-            bytes_to_dec = [int(clean_hex[i:i+2], 16) for i in range(0, len(clean_hex), 2)]
+            bytes_to_dec = sanitize_hex_string(req.ciphertext_hex)
         else:
             raise ValueError("Either ciphertext_hex or ciphertext_bytes must be provided.")
             
@@ -185,7 +234,46 @@ def api_sdes_keyschedule(key_str: str):
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-# --- STEGANOGRAPHY ENDPOINTS ---
+# --- CRYPTANALYSIS & ENTROPY ENDPOINTS ---
+
+@app.post("/api/crypto/analysis/entropy")
+def api_crypto_entropy(req: EntropyAnalysisRequest):
+    try:
+        return calculate_shannon_entropy(req.text)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/crypto/analysis/frequency")
+def api_crypto_frequency(req: FrequencyAnalysisRequest):
+    try:
+        return analyze_frequency_distribution(req.text)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/crypto/analysis/avalanche")
+def api_crypto_avalanche(req: SDESAvalancheRequest):
+    try:
+        return calculate_sdes_avalanche(
+            key_input=req.key,
+            plaintext_byte=req.plaintext_byte,
+            flip_bit_idx=req.flip_bit_index,
+            flip_target=req.flip_target
+        )
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/crypto/analysis/hill-diffusion")
+def api_crypto_hill_diffusion(req: HillDiffusionRequest):
+    try:
+        return calculate_hill_diffusion(
+            plaintext=req.plaintext,
+            matrix=req.matrix,
+            char_index=req.char_index
+        )
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+# --- STEGANOGRAPHY & QUALITY METRICS ENDPOINTS ---
 
 @app.post("/api/stego/capacity")
 async def api_stego_capacity(image: UploadFile = File(...)):
@@ -216,8 +304,10 @@ async def api_stego_embed(
         pil_img = Image.open(io.BytesIO(contents))
         stego_img, stats = embed_lsb(pil_img, payload_bits)
         stego_b64 = image_to_base64(stego_img, "PNG")
+        metrics = calculate_image_metrics(pil_img, stego_img)
         return {
             "stats": stats,
+            "metrics": metrics,
             "stego_image_b64": stego_b64
         }
     except Exception as e:
@@ -234,6 +324,20 @@ async def api_stego_extract(image: UploadFile = File(...)):
         return result
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/stego/metrics")
+async def api_stego_metrics(
+    cover_image: UploadFile = File(...),
+    stego_image: UploadFile = File(...)
+):
+    try:
+        c_bytes = await cover_image.read()
+        s_bytes = await stego_image.read()
+        cover_pil = Image.open(io.BytesIO(c_bytes))
+        stego_pil = Image.open(io.BytesIO(s_bytes))
+        return calculate_image_metrics(cover_pil, stego_pil)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Metrics calculation error: {str(e)}")
 
 # --- ACADEMIC & ATTACK SIMULATOR ENDPOINTS ---
 

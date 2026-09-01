@@ -155,3 +155,59 @@ def image_to_base64(img: Image.Image, format: str = "PNG") -> str:
     img.save(buf, format=format)
     b64 = base64.b64encode(buf.getvalue()).decode('utf-8')
     return f"data:image/{format.lower()};base64,{b64}"
+
+def calculate_image_metrics(cover_image: Image.Image, stego_image: Image.Image) -> Dict[str, Any]:
+    """Calculates MSE, PSNR (dB), and generates amplified pixel difference heatmap comparing cover and stego images."""
+    cover_rgb = cover_image.convert('RGB')
+    stego_rgb = stego_image.convert('RGB')
+    
+    # Ensure same size for metric computation
+    if cover_rgb.size != stego_rgb.size:
+        stego_rgb = stego_rgb.resize(cover_rgb.size)
+        
+    arr_c = np.array(cover_rgb, dtype=np.float64)
+    arr_s = np.array(stego_rgb, dtype=np.float64)
+    
+    diff = arr_c - arr_s
+    mse = np.mean(diff ** 2)
+    
+    if mse == 0:
+        psnr = 100.0  # Identical images
+    else:
+        psnr = 10.0 * np.log10((255.0 ** 2) / mse)
+        
+    # Generate difference heatmap amplified by 100x
+    diff_abs = np.abs(arr_c - arr_s)
+    heatmap_arr = np.clip(diff_abs * 255.0, 0, 255).astype(np.uint8)
+    
+    # Create vivid cyan/emerald overlay for modified pixels
+    colored_heatmap = np.zeros_like(heatmap_arr)
+    modified_mask = (diff_abs > 0)
+    colored_heatmap[:, :, 0] = np.where(modified_mask[:, :, 0], 255, 0)  # Red/Magenta channel
+    colored_heatmap[:, :, 1] = np.where(modified_mask[:, :, 1], 230, 0)  # Green channel
+    colored_heatmap[:, :, 2] = np.where(modified_mask[:, :, 2], 50, 0)   # Blue channel
+    
+    heatmap_img = Image.fromarray(colored_heatmap, 'RGB')
+    heatmap_b64 = image_to_base64(heatmap_img, 'PNG')
+    
+    # Calculate percentage of modified pixels
+    total_pixels = cover_rgb.size[0] * cover_rgb.size[1]
+    modified_pixels_count = int(np.sum(np.any(diff_abs > 0, axis=2)))
+    mod_pct = round((modified_pixels_count / max(1, total_pixels)) * 100.0, 4)
+    
+    return {
+        "mse": round(float(mse), 6),
+        "psnr_db": round(float(psnr), 2),
+        "total_pixels": total_pixels,
+        "modified_pixels": modified_pixels_count,
+        "modified_percent": mod_pct,
+        "imperceptibility_rating": (
+            "Imperceptible (PSNR > 70 dB, pristine high-fidelity carrier retention)"
+            if psnr > 70.0 else
+            "High Quality (PSNR > 50 dB, imperceptible to human visual system)"
+            if psnr > 50.0 else
+            "Noticeable Degradation (PSNR < 40 dB)"
+        ),
+        "difference_heatmap_b64": heatmap_b64
+    }
+

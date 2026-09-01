@@ -60,24 +60,24 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
     setSelectedImage(file);
   };
 
-  // Generate synthetic sample image canvas
-  const generateSampleImage = (type = 'neon') => {
+  // Generate synthetic sample image canvas with Gold & Midnight Blue themes
+  const generateSampleImage = (type = 'gilded') => {
     setLoadingSample(true);
     const canvas = document.createElement('canvas');
     canvas.width = 400;
     canvas.height = 300;
     const ctx = canvas.getContext('2d');
 
-    if (type === 'neon') {
+    if (type === 'gilded') {
       const grad = ctx.createLinearGradient(0, 0, 400, 300);
-      grad.addColorStop(0, '#0f172a');
-      grad.addColorStop(0.5, '#0e7490');
-      grad.addColorStop(1, '#065f46');
+      grad.addColorStop(0, '#040814');
+      grad.addColorStop(0.5, '#0f1d3f');
+      grad.addColorStop(1, '#2c1e04');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 400, 300);
 
-      // Draw cyber grid
-      ctx.strokeStyle = 'rgba(6, 182, 212, 0.2)';
+      // Draw gold cyber grid
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
       ctx.lineWidth = 1;
       for (let x = 0; x < 400; x += 20) {
         ctx.beginPath();
@@ -92,15 +92,15 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
         ctx.stroke();
       }
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 24px monospace';
-      ctx.fillText('CRYPTO COVER 400x300', 40, 160);
+      ctx.fillStyle = '#fef08a';
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('GILDED COVER 400x300', 45, 160);
     } else {
-      // Cosmic gradient
+      // Midnight Cosmic gradient
       const grad = ctx.createRadialGradient(200, 150, 20, 200, 150, 250);
-      grad.addColorStop(0, '#7c3aed');
-      grad.addColorStop(0.6, '#1e1b4b');
-      grad.addColorStop(1, '#020617');
+      grad.addColorStop(0, '#d4af37');
+      grad.addColorStop(0.4, '#1e293b');
+      grad.addColorStop(1, '#050b18');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 400, 300);
     }
@@ -113,10 +113,10 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
   };
 
   return (
-    <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+    <div className="glass-panel p-5 rounded-2xl border border-amber-500/20 space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <div className="p-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800 text-emerald-400">
+          <div className="p-1.5 rounded-lg bg-amber-950/70 border border-amber-500/40 text-amber-400">
             <ImageIcon className="w-4 h-4" />
           </div>
           <div>
@@ -131,20 +131,20 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
             <span className="text-[11px] text-slate-400">Quick Samples:</span>
             <button
               type="button"
-              onClick={() => generateSampleImage('neon')}
+              onClick={() => generateSampleImage('gilded')}
               disabled={loadingSample}
-              className="px-2.5 py-1 text-xs bg-slate-800/90 hover:bg-slate-700 text-emerald-400 rounded-lg border border-slate-700 transition flex items-center space-x-1"
+              className="px-2.5 py-1 text-xs bg-[#0a142c] hover:bg-[#0f1d3f] text-amber-300 rounded-lg border border-amber-500/30 transition flex items-center space-x-1 cursor-pointer"
             >
               <Sparkles className="w-3 h-3" />
-              <span>Cyber Grid</span>
+              <span>Gilded Grid</span>
             </button>
             <button
               type="button"
               onClick={() => generateSampleImage('cosmic')}
               disabled={loadingSample}
-              className="px-2.5 py-1 text-xs bg-slate-800/90 hover:bg-slate-700 text-purple-400 rounded-lg border border-slate-700 transition flex items-center space-x-1"
+              className="px-2.5 py-1 text-xs bg-[#0a142c] hover:bg-[#0f1d3f] text-yellow-300 rounded-lg border border-yellow-500/30 transition flex items-center space-x-1 cursor-pointer"
             >
-              <span>Cosmic</span>
+              <span>Midnight</span>
             </button>
           </div>
         )}
@@ -160,8 +160,8 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all duration-200 ${
             dragActive
-              ? 'border-emerald-500 bg-emerald-950/20'
-              : 'border-slate-800 hover:border-slate-700 bg-slate-950/40 hover:bg-slate-900/40'
+              ? 'border-amber-500 bg-amber-950/20'
+              : 'border-amber-500/20 hover:border-amber-500/40 bg-[#050b18]/60 hover:bg-[#081024]/60'
           }`}
         >
           <input
@@ -172,11 +172,11 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
             className="hidden"
           />
           <div className="flex flex-col items-center justify-center space-y-2">
-            <div className="p-3 rounded-full bg-slate-900/80 text-emerald-400 border border-slate-800">
+            <div className="p-3 rounded-full bg-[#0a142c] text-amber-400 border border-amber-500/30">
               <UploadCloud className="w-6 h-6" />
             </div>
             <p className="text-sm font-medium text-slate-300">
-              Drag & drop cover image here, or <span className="text-emerald-400 underline">browse files</span>
+              Drag & drop cover image here, or <span className="text-amber-300 underline">browse files</span>
             </p>
             <p className="text-xs text-slate-500">
               Supports PNG, BMP, and JPEG (Lossless PNG preserves exact LSBs)
@@ -185,8 +185,8 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
         </div>
       ) : (
         /* Image Preview with Metrics */
-        <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row items-center gap-4">
-          <div className="relative group w-32 h-24 rounded-lg overflow-hidden border border-slate-700 bg-black flex-shrink-0">
+        <div className="p-3 rounded-xl bg-[#050b18]/90 border border-amber-500/20 flex flex-col sm:flex-row items-center gap-4">
+          <div className="relative group w-32 h-24 rounded-lg overflow-hidden border border-amber-500/30 bg-black flex-shrink-0">
             <img
               src={previewUrl}
               alt="Cover Preview"
@@ -205,14 +205,14 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
             </div>
 
             {capacity ? (
-              <div className="grid grid-cols-2 gap-2 bg-slate-900/90 p-2 rounded-lg border border-slate-800 font-mono text-[11px]">
+              <div className="grid grid-cols-2 gap-2 bg-[#081024]/90 p-2 rounded-lg border border-amber-500/15 font-mono text-[11px]">
                 <div>
                   <span className="text-slate-500 block text-[10px]">Dimensions:</span>
-                  <span className="text-cyan-300">{capacity.width} × {capacity.height} px</span>
+                  <span className="text-amber-300">{capacity.width} × {capacity.height} px</span>
                 </div>
                 <div>
                   <span className="text-slate-500 block text-[10px]">LSB Max Capacity:</span>
-                  <span className="text-emerald-300 font-bold">{capacity.usable_capacity_bytes.toLocaleString()} bytes</span>
+                  <span className="text-amber-200 font-bold">{capacity.usable_capacity_bytes.toLocaleString()} bytes</span>
                 </div>
               </div>
             ) : (
@@ -223,7 +223,7 @@ export default function ImageDropzone({ selectedImage, setSelectedImage, label =
           <button
             type="button"
             onClick={() => setSelectedImage(null)}
-            className="p-2 text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 rounded-lg border border-transparent hover:border-rose-800/50 transition self-end sm:self-center"
+            className="p-2 text-rose-400 hover:text-rose-300 hover:bg-rose-950/40 rounded-lg border border-transparent hover:border-rose-800/50 transition self-end sm:self-center cursor-pointer"
             title="Remove Image"
           >
             <Trash2 className="w-4 h-4" />

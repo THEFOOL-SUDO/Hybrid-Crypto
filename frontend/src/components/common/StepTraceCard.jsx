@@ -1,25 +1,27 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Layers, Terminal } from 'lucide-react';
 
-export default function StepTraceCard({ title, badge, icon: Icon = Terminal, children, defaultOpen = false, badgeColor = "cyan" }) {
+export default function StepTraceCard({ title, badge, icon: Icon = Terminal, children, defaultOpen = false, badgeColor = "gold" }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   const badgeStyles = {
-    cyan: "bg-cyan-950/80 text-cyan-300 border-cyan-800/60",
-    emerald: "bg-emerald-950/80 text-emerald-300 border-emerald-800/60",
+    gold: "bg-amber-950/80 text-amber-300 border-amber-500/50",
+    amber: "bg-amber-950/80 text-amber-300 border-amber-500/50",
+    yellow: "bg-yellow-950/80 text-yellow-300 border-yellow-500/50",
     purple: "bg-purple-950/80 text-purple-300 border-purple-800/60",
-    amber: "bg-amber-950/80 text-amber-300 border-amber-800/60",
-  }[badgeColor] || "bg-slate-800 text-slate-300 border-slate-700";
+    cyan: "bg-amber-950/80 text-amber-300 border-amber-500/50",
+    emerald: "bg-emerald-950/80 text-emerald-300 border-emerald-800/60",
+  }[badgeColor] || "bg-[#0a142c] text-amber-300 border-amber-500/30";
 
   return (
-    <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden transition-all duration-200">
+    <div className="glass-panel rounded-2xl border border-amber-500/20 overflow-hidden transition-all duration-200">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-5 py-3.5 flex items-center justify-between bg-slate-900/60 hover:bg-slate-800/50 transition text-left"
+        className="w-full px-5 py-3.5 flex items-center justify-between bg-[#060c1d]/80 hover:bg-[#09142e] transition text-left cursor-pointer"
       >
         <div className="flex items-center space-x-3">
-          <div className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+          <div className="p-1.5 rounded-lg bg-[#0a142c] border border-amber-500/30 text-amber-400">
             <Icon className="w-4 h-4" />
           </div>
           <div>
@@ -33,13 +35,13 @@ export default function StepTraceCard({ title, badge, icon: Icon = Terminal, chi
         </div>
 
         <div className="flex items-center space-x-2 text-slate-400">
-          <span className="text-xs text-slate-500 font-mono">{isOpen ? 'Collapse' : 'Expand Trace'}</span>
-          {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          <span className="text-xs text-amber-300/60 font-mono">{isOpen ? 'Collapse' : 'Expand Trace'}</span>
+          {isOpen ? <ChevronUp className="w-4 h-4 text-amber-400" /> : <ChevronDown className="w-4 h-4 text-slate-500" />}
         </div>
       </button>
 
       {isOpen && (
-        <div className="p-5 border-t border-slate-800/80 space-y-4 bg-slate-950/40">
+        <div className="p-5 border-t border-amber-500/15 space-y-4 bg-[#040814]/70">
           {children}
         </div>
       )}

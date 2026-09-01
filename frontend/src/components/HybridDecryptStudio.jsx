@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Unlock, Play, CheckCircle2, ShieldAlert, Copy, Check, Sparkles, RefreshCw, Key, Image as ImageIcon } from 'lucide-react';
+import { Unlock, Play, CheckCircle2, ShieldAlert, Copy, Check, Sparkles, RefreshCw, Key, Image as ImageIcon, HelpCircle, Activity, ArrowUpRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import MatrixInput from './common/MatrixInput';
 import ImageDropzone from './common/ImageDropzone';
@@ -8,7 +8,7 @@ import BitstreamViewer from './common/BitstreamViewer';
 import StepTraceCard from './common/StepTraceCard';
 import { api } from '../services/api';
 
-export default function HybridDecryptStudio({ prefilledData }) {
+export default function HybridDecryptStudio({ prefilledData, onNavigateToAnalysis }) {
   const [stegoImage, setStegoImage] = useState(null);
   const [dimension, setDimension] = useState(2);
   const [matrix, setMatrix] = useState([[9, 4], [5, 7]]);
@@ -46,7 +46,7 @@ export default function HybridDecryptStudio({ prefilledData }) {
   };
 
   const handleDecrypt = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     setError(null);
     setResult(null);
 
@@ -90,20 +90,20 @@ export default function HybridDecryptStudio({ prefilledData }) {
         initial={{ opacity: 0, y: -20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.4, type: 'spring', stiffness: 220, damping: 20 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-900 to-[#0e241e] border border-emerald-900/50 p-6 md:p-8 shadow-2xl"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#060c1d] via-[#09142e] to-[#121f42] border border-amber-500/30 p-6 md:p-8 shadow-2xl shadow-amber-500/5"
       >
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-300 text-xs font-semibold">
-              <Unlock className="w-3.5 h-3.5" />
-              <span>Reverse Extraction & Cryptographic Decryption</span>
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-950/70 border border-amber-500/40 text-amber-300 text-xs font-semibold">
+              <Unlock className="w-3.5 h-3.5 text-amber-400" />
+              <span>Multi-Stage Diagnostic Inversion & Decipher Engine</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight font-['Cinzel',sans-serif]">
               Hybrid Decryption Studio
             </h1>
             <p className="text-sm text-slate-400 max-w-2xl leading-relaxed">
-              Extract concealed ciphertext bits from carrier <span className="text-emerald-300 font-medium">RGB LSBs</span>, invert S-DES Feistel rounds via <span className="text-purple-300 font-medium">subkeys K2/K1</span>, and compute modular inverse <span className="text-cyan-300 font-medium">Hill matrix vectors</span> to recover original plaintext.
+              Extract concealed ciphertext bits from carrier <span className="text-amber-300 font-medium">RGB LSBs</span>, invert S-DES Feistel rounds via <span className="text-yellow-400 font-medium">subkeys K2/K1</span>, and compute modular inverse <span className="text-amber-200 font-medium">Hill matrix vectors</span> to recover original plaintext with telemetry diagnostics.
             </p>
           </div>
 
@@ -112,34 +112,54 @@ export default function HybridDecryptStudio({ prefilledData }) {
             whileTap={{ scale: 0.97 }}
             onClick={handleDecrypt}
             disabled={loading}
-            className="self-start md:self-center px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-emerald-500/25 flex items-center space-x-2 transition-all cursor-pointer disabled:opacity-50"
+            className="self-start md:self-center px-6 py-3.5 gold-btn rounded-xl flex items-center space-x-2 cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <>
                 <RefreshCw className="w-5 h-5 animate-spin" />
-                <span>Decrypting Pipeline...</span>
+                <span>Diagnostic Decrypting...</span>
               </>
             ) : (
               <>
                 <Play className="w-5 h-5 fill-current" />
-                <span>Run Hybrid Decryption</span>
+                <span>Run Diagnostic Decryption</span>
               </>
             )}
           </motion.button>
         </div>
       </motion.div>
 
-      {/* Error Alert */}
+      {/* Error Alert with Intelligent Diagnostic Guidance */}
       {error && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="p-4 rounded-2xl bg-rose-950/60 border border-rose-800/80 flex items-start space-x-3 text-rose-200 text-sm"
+          className="p-5 rounded-2xl bg-rose-950/70 border border-rose-800 space-y-3 text-rose-200 text-sm shadow-xl"
         >
-          <ShieldAlert className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" />
-          <div>
-            <span className="font-semibold block">Decryption Error</span>
-            <span>{error}</span>
+          <div className="flex items-start space-x-3">
+            <ShieldAlert className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" />
+            <div className="space-y-1">
+              <span className="font-bold text-base block text-rose-300">Decryption Failed</span>
+              <span className="text-rose-100 font-mono text-xs">{error}</span>
+            </div>
+          </div>
+
+          <div className="bg-[#050b18]/90 p-3.5 rounded-xl border border-rose-900/50 space-y-2 text-xs font-sans">
+            <div className="font-semibold text-amber-300 flex items-center space-x-1.5">
+              <HelpCircle className="w-4 h-4" />
+              <span>Decipher Troubleshooting Diagnostics:</span>
+            </div>
+            <ul className="list-disc list-inside space-y-1 text-slate-300 text-[11px] leading-relaxed">
+              <li>
+                <strong>S-DES 10-Bit Key:</strong> Make sure the exact 10-bit binary key used during encryption is entered (e.g. <code className="text-amber-300 font-mono">1010000010</code>). Even a single bit difference inverts Feistel rounds incorrectly, yielding garbage characters.
+              </li>
+              <li>
+                <strong>Hill Cipher Key Matrix:</strong> Ensure the $2\times2$ or $3\times3$ key matrix is identical to encryption and is coprime mod 26 ($\det \neq 0 \pmod{26}$).
+              </li>
+              <li>
+                <strong>Carrier Format:</strong> Ensure the carrier image was saved losslessly as a <strong>PNG</strong>. If converted to lossy JPEG, the 64-bit magic header <code className="text-amber-300 font-mono">0x48594252</code> and LSBs get corrupted.
+              </li>
+            </ul>
           </div>
         </motion.div>
       )}
@@ -165,14 +185,14 @@ export default function HybridDecryptStudio({ prefilledData }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.14 }}
-            className="glass-panel p-5 rounded-2xl border border-slate-800/80 space-y-2 text-xs text-slate-400"
+            className="glass-panel p-5 rounded-2xl border border-amber-500/20 space-y-2 text-xs text-slate-400"
           >
             <h4 className="font-semibold text-slate-200 flex items-center space-x-2">
-              <Sparkles className="w-4 h-4 text-emerald-400" />
+              <Sparkles className="w-4 h-4 text-amber-400" />
               <span>Decryption Protocol Requirements</span>
             </h4>
             <p className="leading-relaxed">
-              The stego image must contain the valid 32-bit Magic Header <code className="text-emerald-300 font-mono">0x48594252</code>. Decryption will strictly fail if the image does not contain encoded hybrid data.
+              The stego image must contain the valid 32-bit Magic Header <code className="text-amber-300 font-mono">0x48594252</code>. Decryption will strictly fail if the image does not contain encoded hybrid data.
             </p>
           </motion.div>
         </div>
@@ -197,30 +217,30 @@ export default function HybridDecryptStudio({ prefilledData }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.16 }}
-            className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4"
+            className="glass-panel p-5 rounded-2xl border border-amber-500/20 space-y-4"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <span className="w-6 h-6 rounded-full bg-purple-950 border border-purple-800 text-purple-400 font-bold text-xs flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-amber-950/90 border border-amber-500/60 text-amber-300 font-bold text-xs flex items-center justify-center">
                   2
                 </span>
                 <h3 className="font-semibold text-sm text-slate-200">Layer 2 Key: S-DES 10-Bit Key</h3>
               </div>
-              <span className="text-xs font-mono text-purple-300">
+              <span className="text-xs font-mono text-amber-300">
                 Decimal: {parseInt(sdesKey, 2)}
               </span>
             </div>
 
-            <div className="grid grid-cols-10 gap-1.5 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
+            <div className="grid grid-cols-10 gap-1.5 bg-[#050b18]/90 p-2.5 rounded-xl border border-amber-500/20">
               {sdesKey.split('').map((bit, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleBitToggle(idx)}
-                  className={`py-2 text-center font-mono font-bold text-sm rounded-lg transition-all border ${
+                  className={`py-2 text-center font-mono font-bold text-sm rounded-lg transition-all border cursor-pointer ${
                     bit === '1'
-                      ? 'bg-purple-950 text-purple-300 border-purple-600 shadow-sm shadow-purple-500/20'
-                      : 'bg-slate-900 text-slate-500 border-slate-800 hover:border-slate-700'
+                      ? 'bg-amber-950 text-amber-300 border-amber-500/80 shadow-sm shadow-amber-500/20'
+                      : 'bg-[#081024] text-slate-500 border-slate-800 hover:border-slate-700'
                   }`}
                 >
                   {bit}
@@ -239,36 +259,72 @@ export default function HybridDecryptStudio({ prefilledData }) {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, type: 'spring', stiffness: 200 }}
-          className="space-y-6 pt-6 border-t border-slate-800"
+          className="space-y-6 pt-6 border-t border-amber-500/20"
         >
           
+          {/* Diagnostic Pipeline Stages Badge Row */}
+          {result.diagnostics && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {result.diagnostics.map((diag, idx) => (
+                <div
+                  key={idx}
+                  className={`p-3 rounded-xl border text-xs font-mono flex items-start space-x-2.5 ${
+                    diag.status === 'PASSED'
+                      ? 'bg-amber-950/30 border-amber-500/40 text-amber-300'
+                      : diag.status === 'WARNING'
+                      ? 'bg-yellow-950/30 border-yellow-500/40 text-yellow-300'
+                      : 'bg-rose-950/40 border-rose-800/80 text-rose-300'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-400" />
+                  <div>
+                    <span className="font-bold block">{diag.stage}</span>
+                    <span className="text-[11px] text-slate-300 font-sans">{diag.message}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Recovered Secret Plaintext Banner */}
-          <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-emerald-950/50 to-slate-900 border-2 border-emerald-500/80 shadow-2xl space-y-4">
+          <div className="relative overflow-hidden p-6 md:p-8 rounded-3xl bg-gradient-to-r from-[#060c1d] via-[#141208] to-[#060c1d] border-2 border-amber-500/80 shadow-2xl shadow-amber-500/10 space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center space-x-3">
-                <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-emerald-400">
+                <div className="p-3 rounded-2xl bg-amber-500/20 border border-amber-400 text-amber-400">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <span className="text-xs uppercase font-extrabold tracking-widest text-emerald-400">
+                  <span className="text-xs uppercase font-extrabold tracking-widest text-amber-400 font-mono">
                     Lossless Recovery Verified
                   </span>
-                  <h2 className="text-xl md:text-2xl font-black text-white">
+                  <h2 className="text-xl md:text-2xl font-black text-white font-['Cinzel',sans-serif]">
                     Recovered Plaintext Message
                   </h2>
                 </div>
               </div>
 
-              <button
-                onClick={handleCopyPlaintext}
-                className="self-start md:self-center px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center space-x-2 cursor-pointer"
-              >
-                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                <span>{copied ? 'Copied to Clipboard' : 'Copy Plaintext'}</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleCopyPlaintext}
+                  className="px-5 py-2.5 gold-btn text-xs rounded-xl shadow-lg transition flex items-center space-x-2 cursor-pointer"
+                >
+                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  <span>{copied ? 'Copied to Clipboard' : 'Copy Plaintext'}</span>
+                </button>
+
+                {onNavigateToAnalysis && (
+                  <button
+                    onClick={() => onNavigateToAnalysis(result.recovered_plaintext)}
+                    className="px-4 py-2.5 bg-[#0a142c] hover:bg-[#0f1d3f] text-amber-300 font-bold text-xs rounded-xl border border-amber-500/30 transition flex items-center space-x-1.5 cursor-pointer"
+                  >
+                    <Activity className="w-4 h-4" />
+                    <span>Analyze Entropy</span>
+                  </button>
+                )}
+              </div>
             </div>
 
-            <div className="p-5 rounded-2xl bg-black/80 border border-emerald-900/80 text-emerald-300 font-mono text-xl md:text-2xl font-bold tracking-widest text-center shadow-inner">
+            <div className="p-5 rounded-2xl bg-black/90 border border-amber-500/40 text-amber-300 font-mono text-xl md:text-2xl font-bold tracking-widest text-center shadow-inner">
               {result.recovered_plaintext}
             </div>
           </div>
@@ -302,18 +358,18 @@ export default function HybridDecryptStudio({ prefilledData }) {
             <StepTraceCard
               title="Reverse S-DES Decryption (Round 1 uses K2, Round 2 uses K1)"
               badge="Inverse Feistel"
-              badgeColor="purple"
+              badgeColor="yellow"
             >
               <div className="space-y-3 font-mono text-xs">
                 <div className="text-slate-400">
-                  Intermediate Hill String: <span className="text-cyan-300 font-bold">{result.stages.sdes_decryption.intermediate_hill_cipher}</span>
+                  Intermediate Hill String: <span className="text-amber-300 font-bold">{result.stages.sdes_decryption.intermediate_hill_cipher}</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {result.stages.sdes_decryption.traces.slice(0, 4).map((t, idx) => (
-                    <div key={idx} className="bg-slate-900/60 p-3 rounded-xl border border-slate-800 space-y-1 text-[11px]">
+                    <div key={idx} className="bg-[#050b18]/80 p-3 rounded-xl border border-amber-500/15 space-y-1 text-[11px]">
                       <div className="flex justify-between font-bold border-b border-slate-800 pb-1 text-slate-300">
                         <span>Cipher Byte: 0x{t.trace.input_cipher_byte.toString(16).toUpperCase()}</span>
-                        <span className="text-emerald-400 font-bold">→ Char '{t.trace.plaintext_char}' (ASCII {t.trace.plaintext_byte})</span>
+                        <span className="text-amber-400 font-bold">→ Char '{t.trace.plaintext_char}' (ASCII {t.trace.plaintext_byte})</span>
                       </div>
                       <div className="text-slate-400">IP({t.trace.input_bin}) = {t.trace.ip_out}</div>
                       <div className="text-slate-400">Round 1 (K2): S0={t.trace.round1.s0_lookup}, S1={t.trace.round1.s1_lookup}</div>
@@ -328,12 +384,12 @@ export default function HybridDecryptStudio({ prefilledData }) {
             <StepTraceCard
               title="Reverse Hill Cipher Vector Decryption (P = C · K⁻¹ mod 26)"
               badge="Matrix Inversion"
-              badgeColor="cyan"
+              badgeColor="amber"
             >
               <div className="space-y-3 font-mono text-xs">
-                <div className="bg-slate-900/90 p-3 rounded-xl border border-slate-800 text-slate-300 text-[11px]">
+                <div className="bg-[#050b18]/90 p-3 rounded-xl border border-amber-500/20 text-slate-300 text-[11px]">
                   <span>Applied Modular Inverse Matrix K⁻¹ mod 26:</span>
-                  <div className="text-cyan-300 mt-1">
+                  <div className="text-amber-300 mt-1">
                     {result.stages.hill_decryption.inv_matrix.map((r, i) => (
                       <div key={i}>[{r.join(', ')}]</div>
                     ))}
@@ -342,10 +398,10 @@ export default function HybridDecryptStudio({ prefilledData }) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {result.stages.hill_decryption.traces.map((trace, idx) => (
-                    <div key={idx} className="bg-slate-900/80 p-3 rounded-xl border border-slate-800 space-y-1 text-[11px]">
+                    <div key={idx} className="bg-[#050b18]/80 p-3 rounded-xl border border-amber-500/15 space-y-1 text-[11px]">
                       <div className="flex justify-between border-b border-slate-800 pb-1 text-slate-400">
                         <span>Block #{trace.block_index + 1}: "{trace.input_chars}"</span>
-                        <span className="text-emerald-400 font-bold">→ "{trace.output_chars}"</span>
+                        <span className="text-amber-400 font-bold">→ "{trace.output_chars}"</span>
                       </div>
                       <div className="space-y-0.5 text-[10px] text-slate-300">
                         {trace.calculation_steps.map((step, sIdx) => (

@@ -73,23 +73,23 @@ export default function CustomCyberCursor({ fxEnabled = true }) {
 
   return (
     <>
-      {/* Ambient Mouse-Following Card Spotlight */}
+      {/* Ambient Mouse-Following Gilded Card Spotlight */}
       <motion.div
-        className="fixed pointer-events-none z-10 w-[450px] h-[450px] rounded-full blur-3xl opacity-15 transition-opacity duration-300"
+        className="fixed pointer-events-none z-10 w-[460px] h-[460px] rounded-full blur-3xl opacity-15 transition-opacity duration-300"
         style={{
           x: smoothX,
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
           background: isHovered
-            ? 'radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, rgba(6, 182, 212, 0.2) 40%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(6, 182, 212, 0.35) 0%, rgba(139, 92, 246, 0.15) 45%, transparent 70%)',
+            ? 'radial-gradient(circle, rgba(253, 224, 71, 0.45) 0%, rgba(212, 175, 55, 0.22) 40%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(30, 58, 138, 0.15) 45%, transparent 70%)',
         }}
       />
 
-      {/* Trailing Cyber Ring */}
+      {/* Trailing Gilded Cyber Ring */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-cyan-400/80 transition-colors duration-200"
+        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full border border-amber-400/80 transition-colors duration-200"
         style={{
           x: smoothX,
           y: smoothY,
@@ -97,18 +97,18 @@ export default function CustomCyberCursor({ fxEnabled = true }) {
           translateY: '-50%',
           width: isHovered ? 48 : isClicking ? 20 : 32,
           height: isHovered ? 48 : isClicking ? 20 : 32,
-          backgroundColor: isHovered ? 'rgba(6, 182, 212, 0.12)' : 'transparent',
-          borderColor: isHovered ? '#10b981' : '#06b6d4',
+          backgroundColor: isHovered ? 'rgba(212, 175, 55, 0.14)' : 'transparent',
+          borderColor: isHovered ? '#fde047' : '#d4af37',
           boxShadow: isHovered
-            ? '0 0 16px rgba(16, 185, 129, 0.5)'
-            : '0 0 10px rgba(6, 182, 212, 0.35)',
+            ? '0 0 16px rgba(253, 224, 71, 0.5)'
+            : '0 0 10px rgba(212, 175, 55, 0.35)',
         }}
         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
       />
 
       {/* Core Pinpoint Pointer Dot */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full bg-cyan-300 shadow-sm"
+        className="fixed top-0 left-0 pointer-events-none z-50 rounded-full bg-amber-300 shadow-sm"
         style={{
           x: mouseX,
           y: mouseY,
@@ -116,7 +116,7 @@ export default function CustomCyberCursor({ fxEnabled = true }) {
           translateY: '-50%',
           width: isClicking ? 8 : 5,
           height: isClicking ? 8 : 5,
-          boxShadow: '0 0 8px #38bdf8',
+          boxShadow: '0 0 8px #facc15',
         }}
       />
     </>

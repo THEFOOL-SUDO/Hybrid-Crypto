@@ -9,9 +9,9 @@ export default function AlgorithmPlaygrounds() {
   const [activeSubTab, setActiveSubTab] = useState('hill');
 
   const tabs = [
-    { id: 'hill', label: '1. Hill Cipher Matrix Lab', icon: Key, color: 'text-cyan-400', activeBg: 'bg-cyan-600' },
-    { id: 'sdes', label: '2. Simplified DES (S-DES) Lab', icon: Cpu, color: 'text-purple-400', activeBg: 'bg-purple-600' },
-    { id: 'stego', label: '3. LSB Steganography Lab', icon: Layers, color: 'text-emerald-400', activeBg: 'bg-emerald-600' },
+    { id: 'hill', label: '1. Hill Cipher Matrix Lab', icon: Key, color: 'text-amber-300' },
+    { id: 'sdes', label: '2. Simplified DES (S-DES) Lab', icon: Cpu, color: 'text-yellow-400' },
+    { id: 'stego', label: '3. LSB Steganography Lab', icon: Layers, color: 'text-amber-400' },
   ];
 
   return (
@@ -21,7 +21,7 @@ export default function AlgorithmPlaygrounds() {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="flex flex-wrap gap-2 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-800"
+        className="flex flex-wrap gap-2 p-1.5 bg-[#060c1d]/90 rounded-2xl border border-amber-500/20"
       >
         {tabs.map((t) => {
           const Icon = t.icon;
@@ -34,11 +34,11 @@ export default function AlgorithmPlaygrounds() {
               onClick={() => setActiveSubTab(t.id)}
               className={`flex-1 min-w-[200px] flex items-center justify-center space-x-2 py-2.5 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
-                  ? `${t.activeBg} text-white shadow-lg`
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                  ? 'bg-[#0a142c] text-amber-300 shadow-lg border border-amber-500/50'
+                  : 'text-slate-400 hover:text-amber-200 hover:bg-[#0a142c]/50'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : t.color}`} />
               <span>{t.label}</span>
             </motion.button>
           );
@@ -58,6 +58,7 @@ export default function AlgorithmPlaygrounds() {
             <HillPlayground />
           </motion.div>
         )}
+
         {activeSubTab === 'sdes' && (
           <motion.div
             key="sdes"
@@ -69,6 +70,7 @@ export default function AlgorithmPlaygrounds() {
             <SDESPlayground />
           </motion.div>
         )}
+
         {activeSubTab === 'stego' && (
           <motion.div
             key="stego"

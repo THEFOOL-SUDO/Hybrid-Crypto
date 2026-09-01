@@ -27,6 +27,19 @@ export const api = {
     return res.json();
   },
 
+  generateCoprimeMatrix: async (dimension = 2) => {
+    const res = await fetch(`${BASE_URL}/crypto/hill/generate-coprime`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dimension }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || 'Matrix Generation Failed');
+    }
+    return res.json();
+  },
+
   encryptHill: async (plaintext, matrix) => {
     const res = await fetch(`${BASE_URL}/crypto/hill/encrypt`, {
       method: 'POST',
@@ -141,7 +154,22 @@ export const api = {
     return res.json();
   },
 
-  // Academic Attacks
+  getStegoMetrics: async (coverImageFile, stegoImageFile) => {
+    const formData = new FormData();
+    formData.append('cover_image', coverImageFile);
+    formData.append('stego_image', stegoImageFile);
+    const res = await fetch(`${BASE_URL}/stego/metrics`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || 'Failed to calculate steganography metrics');
+    }
+    return res.json();
+  },
+
+  // Academic Attacks & Cryptanalysis
   crackSDESBruteForce: async (known_plain_byte, target_cipher_byte) => {
     const res = await fetch(`${BASE_URL}/crypto/attacks/sdes-bruteforce`, {
       method: 'POST',
@@ -164,6 +192,58 @@ export const api = {
     if (!res.ok) {
       const err = await res.json();
       throw new Error(err.detail || 'Hill Attack Failed');
+    }
+    return res.json();
+  },
+
+  calculateEntropy: async (text) => {
+    const res = await fetch(`${BASE_URL}/crypto/analysis/entropy`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || 'Entropy Calculation Failed');
+    }
+    return res.json();
+  },
+
+  calculateFrequency: async (text) => {
+    const res = await fetch(`${BASE_URL}/crypto/analysis/frequency`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || 'Frequency Analysis Failed');
+    }
+    return res.json();
+  },
+
+  testAvalanche: async (key, plaintext_byte = 65, flip_bit_index = 0, flip_target = 'key') => {
+    const res = await fetch(`${BASE_URL}/crypto/analysis/avalanche`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, plaintext_byte, flip_bit_index, flip_target }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || 'Avalanche Test Failed');
+    }
+    return res.json();
+  },
+
+  testHillDiffusion: async (plaintext, matrix, char_index = 0) => {
+    const res = await fetch(`${BASE_URL}/crypto/analysis/hill-diffusion`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plaintext, matrix, char_index }),
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.detail || 'Hill Diffusion Test Failed');
     }
     return res.json();
   },
